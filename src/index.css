@@ -2207,6 +2207,13 @@ main {
     background 140ms cubic-bezier(0.2, 0, 0, 1);
 }
 
+.google-auth-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(10rem, auto);
+  gap: 0.75rem;
+  align-items: stretch;
+}
+
 .google-auth-primary-action {
   border: 0;
   background: var(--primary);
@@ -2238,7 +2245,7 @@ main {
 }
 
 .google-auth-secondary-action {
-  width: fit-content;
+  width: 100%;
   border: 1px solid var(--border);
   background: var(--background);
   color: var(--foreground);
@@ -2277,6 +2284,10 @@ main {
 }
 
 @media (max-width: 520px) {
+  .google-auth-actions {
+    grid-template-columns: 1fr;
+  }
+
   .security-card {
     padding: 1.1rem;
   }
