@@ -5,13 +5,16 @@ import { apiPost } from '../api/http'
 import { useAuth } from '../context/AuthContext'
 
 export function GoogleCallbackPage() {
-  const { loginWithToken, verify2fa } = useAuth()
+  const { loginWithToken, resend2fa, verify2fa } = useAuth()
   const navigate = useNavigate()
   const [status, setStatus] = useState('pending')
   const [errorMsg, setErrorMsg] = useState('')
   const [challenge, setChallenge] = useState(null)
   const [code, setCode] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [isResending, setIsResending] = useState(false)
+  const [resendDelay, setResendDelay] = useState(15)
+  const [resendCycle, setResendCycle] = useState(0)
   const handled = useRef(false)
 
   const params = useMemo(() => new URLSearchParams(window.location.search), [])
@@ -76,6 +79,24 @@ export function GoogleCallbackPage() {
       })
   }, [loginWithToken, navigate, params])
 
+  useEffect(() => {
+    if (status !== '2fa' || challenge?.method !== 'email') return undefined
+
+    setResendDelay(15)
+    const timer = window.setInterval(() => {
+      setResendDelay((current) => {
+        if (current <= 1) {
+          window.clearInterval(timer)
+          return 0
+        }
+
+        return current - 1
+      })
+    }, 1000)
+
+    return () => window.clearInterval(timer)
+  }, [challenge, resendCycle, status])
+
   const handleTwoFactorSubmit = async (event) => {
     event.preventDefault()
     if (!challenge) return
@@ -96,6 +117,27 @@ export function GoogleCallbackPage() {
       setErrorMsg(err?.message ?? 'Code A2F invalide ou expire.')
     } finally {
       setIsSubmitting(false)
+    }
+  }
+
+  const handleResendCode = async () => {
+    if (!challenge || challenge.method !== 'email' || resendDelay > 0 || isResending) return
+
+    setErrorMsg('')
+    setIsResending(true)
+
+    try {
+      await resend2fa({
+        email: challenge.email,
+        provider: challenge.provider,
+        challenge: challenge.challenge,
+      })
+      setCode('')
+      setResendCycle((current) => current + 1)
+    } catch (err) {
+      setErrorMsg(err?.message ?? 'Impossible de renvoyer le code A2F.')
+    } finally {
+      setIsResending(false)
     }
   }
 
@@ -165,6 +207,21 @@ export function GoogleCallbackPage() {
             {isSubmitting ? <Loader2 className="motion-safe:animate-spin" aria-hidden="true" /> : <KeyRound aria-hidden="true" />}
             {isSubmitting ? 'Verification...' : 'Valider et acceder au compte'}
           </button>
+
+          {isEmailChallenge ? (
+            <button
+              className="google-auth-secondary-action"
+              type="button"
+              onClick={handleResendCode}
+              disabled={isResending || resendDelay > 0}
+            >
+              {isResending
+                ? 'Renvoi en cours...'
+                : resendDelay > 0
+                  ? `Renvoyer le mail dans ${resendDelay}s`
+                  : 'Renvoyer le mail'}
+            </button>
+          ) : null}
         </form>
       </main>
     )

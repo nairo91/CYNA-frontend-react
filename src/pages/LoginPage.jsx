@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { AlertCircle, CheckCircle2, KeyRound, LogIn, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -16,7 +16,7 @@ const LABEL_CLASSES =
 export function LoginPage() {
   const navigate = useNavigate()
   const location = useLocation()
-  const { login, verify2fa } = useAuth()
+  const { login, resend2fa, verify2fa } = useAuth()
   const { t } = useTranslation('auth')
   const page = t('login', { returnObjects: true })
   const loginBenefits = t('loginBenefits', { returnObjects: true })
@@ -31,8 +31,29 @@ export function LoginPage() {
   const [successMessage, setSuccessMessage] = useState('')
   const [twoFactorChallenge, setTwoFactorChallenge] = useState(null)
   const [twoFactorCode, setTwoFactorCode] = useState('')
+  const [resendDelay, setResendDelay] = useState(15)
+  const [isResending, setIsResending] = useState(false)
+  const [resendCycle, setResendCycle] = useState(0)
 
   const redirectTo = location.state?.from?.pathname ?? '/espace-client'
+
+  useEffect(() => {
+    if (twoFactorChallenge?.method !== 'email') return undefined
+
+    setResendDelay(15)
+    const timer = window.setInterval(() => {
+      setResendDelay((current) => {
+        if (current <= 1) {
+          window.clearInterval(timer)
+          return 0
+        }
+
+        return current - 1
+      })
+    }, 1000)
+
+    return () => window.clearInterval(timer)
+  }, [resendCycle, twoFactorChallenge])
 
   const handleGoogleConnect = () => {
     if (isConnecting) return
@@ -103,6 +124,28 @@ export function LoginPage() {
       setErrorMessage(mapLoginApiError(error))
     } finally {
       setIsSubmitting(false)
+    }
+  }
+
+  const handleResendTwoFactorCode = async () => {
+    if (twoFactorChallenge?.method !== 'email' || resendDelay > 0 || isResending) return
+
+    setErrorMessage('')
+    setSuccessMessage('')
+    setIsResending(true)
+
+    try {
+      await resend2fa({
+        email: formValues.email.trim(),
+        password: formValues.password,
+      })
+      setTwoFactorCode('')
+      setSuccessMessage(page.twoFactorEmailSent)
+      setResendCycle((current) => current + 1)
+    } catch (error) {
+      setErrorMessage(mapLoginApiError(error))
+    } finally {
+      setIsResending(false)
     }
   }
 
@@ -319,6 +362,21 @@ export function LoginPage() {
                 <KeyRound className="h-4 w-4" aria-hidden="true" />
                 {isSubmitting ? page.submitting : page.twoFactorSubmit}
               </button>
+
+              {twoFactorChallenge.method === 'email' ? (
+                <button
+                  type="button"
+                  onClick={handleResendTwoFactorCode}
+                  disabled={isResending || resendDelay > 0}
+                  className="inline-flex h-10 items-center justify-center rounded-lg border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+                >
+                  {isResending
+                    ? 'Renvoi en cours...'
+                    : resendDelay > 0
+                      ? `Renvoyer le mail dans ${resendDelay}s`
+                      : 'Renvoyer le mail'}
+                </button>
+              ) : null}
             </form>
           </div>
         </div>
