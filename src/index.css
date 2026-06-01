@@ -2221,16 +2221,17 @@ main {
 }
 
 .google-auth-primary-action:hover:not(:disabled),
-.google-auth-secondary-action:hover {
+.google-auth-secondary-action:hover:not(:disabled) {
   transform: translateY(-1px);
 }
 
 .google-auth-primary-action:active:not(:disabled),
-.google-auth-secondary-action:active {
+.google-auth-secondary-action:active:not(:disabled) {
   transform: scale(0.96);
 }
 
-.google-auth-primary-action:disabled {
+.google-auth-primary-action:disabled,
+.google-auth-secondary-action:disabled {
   cursor: not-allowed;
   opacity: 0.55;
   transform: none;
