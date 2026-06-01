@@ -93,6 +93,12 @@ export function Navbar() {
     navigate('/', { replace: true })
   }
 
+  const closeMobileMenu = () => {
+    setMobileOpen(false)
+    setAccountOpen(false)
+    setLangOpen(false)
+  }
+
   const toggleTheme = () => {
     setTheme((current) => (DARK_THEMES.has(current) ? 'light' : 'dark'))
   }
@@ -355,7 +361,7 @@ export function Navbar() {
                 to="/"
                 className="inline-flex items-center gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 aria-label={t('nav.brandLabel')}
-                onClick={() => setMobileOpen(false)}
+                onClick={closeMobileMenu}
               >
                 <img src={cynaLogo} alt="" className="h-7 w-7 object-contain" />
                 <span className="text-lg font-semibold tracking-tight">
@@ -398,6 +404,7 @@ export function Navbar() {
                     <NavLink
                       to={link.to}
                       end={link.to === '/'}
+                      onClick={closeMobileMenu}
                       className={({ isActive }) =>
                         cn(
                           'flex min-h-11 items-center rounded-md px-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
@@ -440,6 +447,7 @@ export function Navbar() {
                         <Link
                           to={link.to}
                           state={link.state}
+                          onClick={closeMobileMenu}
                           className="flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-foreground/80 transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >
                           {link.label}
