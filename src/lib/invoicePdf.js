@@ -4,14 +4,12 @@ function resolveIntlLocale(language) {
   return language === 'en' ? 'en-GB' : 'fr-FR'
 }
 
-function formatPrice(value, intlLocale) {
+function formatPrice(value) {
   const numeric = Number(value)
   if (!Number.isFinite(numeric)) return '-'
-  return new Intl.NumberFormat(intlLocale, {
-    style: 'currency',
-    currency: 'EUR',
-    minimumFractionDigits: 2,
-  }).format(numeric)
+  const [integerPart, decimalPart] = numeric.toFixed(2).split('.')
+  const grouped = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
+  return `${grouped},${decimalPart} EUR`
 }
 
 function formatDate(iso, intlLocale) {
@@ -175,8 +173,8 @@ export async function downloadInvoicePdf(order, options = {}) {
       name,
       String(quantity),
       `${months} ${labels.durationUnit}`,
-      formatPrice(unit, intlLocale),
-      formatPrice(lineTotal, intlLocale),
+      formatPrice(unit),
+      formatPrice(lineTotal),
     ]
   })
 
@@ -211,7 +209,7 @@ export async function downloadInvoicePdf(order, options = {}) {
   doc.setFontSize(10)
   doc.setTextColor(71, 85, 105)
   doc.text(`${labels.subtotal} :`, totalsX - 50, totalsY, { align: 'right' })
-  doc.text(formatPrice(order.totalPrice, intlLocale), totalsX, totalsY, { align: 'right' })
+  doc.text(formatPrice(order.totalPrice), totalsX, totalsY, { align: 'right' })
 
   totalsY += 6
   doc.text(`${labels.vatLine}`, totalsX - 50, totalsY, { align: 'right' })
@@ -225,7 +223,7 @@ export async function downloadInvoicePdf(order, options = {}) {
   doc.setFontSize(12)
   doc.setTextColor(7, 11, 31)
   doc.text(`${labels.total}`, totalsX - 50, totalsY + 2, { align: 'right' })
-  doc.text(formatPrice(order.totalPrice, intlLocale), totalsX, totalsY + 2, { align: 'right' })
+  doc.text(formatPrice(order.totalPrice), totalsX, totalsY + 2, { align: 'right' })
 
   doc.setFont('helvetica', 'normal')
   doc.setFontSize(8)
