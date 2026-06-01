@@ -4,6 +4,7 @@ import {
   fetchCurrentUser,
   getAuthToken,
   loginWithPassword,
+  loginResend2fa,
   loginVerify2fa,
   logout as logoutClient,
   registerUser,
@@ -101,6 +102,10 @@ export function AuthProvider({ children }) {
     }
   }, [hydrateUser])
 
+  const resend2fa = useCallback(async ({ email, password, provider, challenge }) => {
+    return loginResend2fa({ email, password, provider, challenge })
+  }, [])
+
   const register = useCallback(async (payload) => {
     setIsAuthenticating(true)
     try {
@@ -144,12 +149,13 @@ export function AuthProvider({ children }) {
       login,
       loginWithToken,
       verify2fa,
+      resend2fa,
       register,
       logout,
       refresh: hydrateUser,
       checkAuth: hydrateUser,
     }),
-    [user, isInitializing, isAuthenticating, login, loginWithToken, verify2fa, register, logout, hydrateUser],
+    [user, isInitializing, isAuthenticating, login, loginWithToken, verify2fa, resend2fa, register, logout, hydrateUser],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
