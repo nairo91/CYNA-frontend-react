@@ -90,6 +90,10 @@ export function loginVerify2fa(payload) {
   return apiPost('/api/login/2fa-verify', payload, { authenticated: false })
 }
 
+export function loginResend2fa(payload) {
+  return apiPost('/api/login/2fa-resend', payload, { authenticated: false })
+}
+
 /** Déconnexion côté client (stateless JWT : rien à appeler côté API). */
 export function logout() {
   clearAuthToken()

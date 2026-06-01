@@ -4,6 +4,7 @@ import {
   fetchCurrentUser,
   getAuthToken,
   loginWithPassword,
+  loginResend2fa,
   loginVerify2fa,
   logout as logoutClient,
   registerUser,
@@ -66,6 +67,9 @@ export function AuthProvider({ children }) {
     setIsAuthenticating(true)
     try {
       const response = await loginWithPassword({ email, password })
+      if (response?.error) {
+        throw new Error(response.error)
+      }
       if (response?.requires2fa) {
         return response
       }
@@ -80,10 +84,13 @@ export function AuthProvider({ children }) {
     }
   }, [hydrateUser])
 
-  const verify2fa = useCallback(async ({ email, password, code, rememberMe = true }) => {
+  const verify2fa = useCallback(async ({ email, password, code, rememberMe = true, provider, challenge }) => {
     setIsAuthenticating(true)
     try {
-      const response = await loginVerify2fa({ email, password, code })
+      const response = await loginVerify2fa({ email, password, code, provider, challenge })
+      if (response?.error) {
+        throw new Error(response.error)
+      }
       if (!response?.token) {
         throw new Error('Réponse de login 2FA invalide.')
       }
@@ -94,6 +101,10 @@ export function AuthProvider({ children }) {
       setIsAuthenticating(false)
     }
   }, [hydrateUser])
+
+  const resend2fa = useCallback(async ({ email, password, provider, challenge }) => {
+    return loginResend2fa({ email, password, provider, challenge })
+  }, [])
 
   const register = useCallback(async (payload) => {
     setIsAuthenticating(true)
@@ -138,12 +149,13 @@ export function AuthProvider({ children }) {
       login,
       loginWithToken,
       verify2fa,
+      resend2fa,
       register,
       logout,
       refresh: hydrateUser,
       checkAuth: hydrateUser,
     }),
-    [user, isInitializing, isAuthenticating, login, loginWithToken, verify2fa, register, logout, hydrateUser],
+    [user, isInitializing, isAuthenticating, login, loginWithToken, verify2fa, resend2fa, register, logout, hydrateUser],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

@@ -16,6 +16,10 @@ export function setAuthTokenProvider(getter) {
   authTokenProvider = typeof getter === 'function' ? getter : () => null
 }
 
+function isJsonContentType(contentType) {
+  return contentType.includes('json')
+}
+
 async function parseResponse(response) {
   if (response.status === 204) return null
   const contentType = response.headers.get('content-type') ?? ''
@@ -59,7 +63,7 @@ export async function apiRequest(path, options = {}) {
     method,
     headers: finalHeaders,
     ...(body !== undefined
-      ? { body: contentType === 'application/json' ? JSON.stringify(body) : body }
+      ? { body: isJsonContentType(contentType) ? JSON.stringify(body) : body }
       : {}),
   })
 

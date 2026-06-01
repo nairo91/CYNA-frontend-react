@@ -50,6 +50,23 @@ function reducer(state, action) {
   }
 }
 
+function extractApiId(value) {
+  if (value && typeof value === 'object') return value.id ?? null
+  if (typeof value !== 'string') return value ?? null
+  const match = value.match(/\/(\d+)$/)
+  return match ? Number(match[1]) : value
+}
+
+function pickCartPrice(item) {
+  const candidates = [
+    item.saasService && typeof item.saasService === 'object' ? item.saasService.price : null,
+    item.unitPriceSnapshot,
+    item.price,
+  ]
+
+  return candidates.find((value) => value !== null && value !== undefined && value !== '') ?? null
+}
+
 export function CartProvider({ children }) {
   const { isAuthenticated, isInitializing } = useAuth()
   const [state, dispatch] = useReducer(reducer, {
@@ -146,13 +163,19 @@ export function CartProvider({ children }) {
     if (!cart?.items) return []
     return cart.items.map((it) => ({
       id: it.id,
-      productId: it.saasService?.id ?? it.saasService,
-      name: it.saasService?.name ?? it.productNameSnapshot ?? `Produit #${it.id}`,
-      price: it.saasService?.price ?? it.unitPriceSnapshot ?? null,
-      image: it.saasService?.image ?? null,
+      productId: extractApiId(it.saasService),
+      name:
+        it.saasService && typeof it.saasService === 'object'
+          ? it.saasService.name ?? it.productNameSnapshot ?? `Produit #${it.id}`
+          : it.productNameSnapshot ?? `Produit #${it.id}`,
+      price: pickCartPrice(it),
+      image: it.saasService && typeof it.saasService === 'object' ? it.saasService.image : null,
       quantity: it.quantity ?? 1,
       durationMonths: it.durationMonths ?? 1,
-      available: it.saasService?.available !== false,
+      available:
+        it.saasService && typeof it.saasService === 'object'
+          ? (it.saasService.available ?? it.saasService.isAvailable) !== false
+          : true,
     }))
   }
 
@@ -185,19 +208,26 @@ export function CartProvider({ children }) {
       }
 
       // Mode connecté -> API
+      let cartId = state.cartId
+      if (!cartId) {
+        const cart = await createCart()
+        cartId = cart.id
+        storeCartId(cartId)
+      }
+
       const existing = state.items.find((it) => it.productId === productId)
       if (existing) {
         await updateCartItem(existing.id, { quantity: existing.quantity + quantity })
       } else {
         await addItemToCart({
-          cartId: state.cartId,
+          cartId,
           productId,
           quantity,
           durationMonths,
         })
       }
-      const fresh = await getCart(state.cartId)
-      dispatch({ type: 'patch', payload: { items: mapApiCartToItems(fresh) } })
+      const fresh = await getCart(cartId)
+      dispatch({ type: 'patch', payload: { cartId, items: mapApiCartToItems(fresh) } })
     },
     [isAuthenticated, state.cartId, state.items],
   )
