@@ -279,7 +279,7 @@ export function ProductsPage() {
                 setDraft((current) => ({ ...current, minPrice: event.target.value }))
               }
               placeholder={t('pricePlaceholderMin')}
-              className="h-10 w-full min-w-0 rounded-lg border border-border bg-background px-3 font-mono text-sm tabular-nums text-foreground placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/40"
+              className="h-10 w-full min-w-0 rounded-lg border border-border bg-background px-3 font-mono text-sm tabular-nums text-foreground placeholder:text-muted-foreground [appearance:textfield] focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/40 [&::-webkit-inner-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-outer-spin-button]:appearance-none"
             />
           </label>
 
@@ -296,7 +296,7 @@ export function ProductsPage() {
                 setDraft((current) => ({ ...current, maxPrice: event.target.value }))
               }
               placeholder={t('pricePlaceholderMax')}
-              className="h-10 w-full min-w-0 rounded-lg border border-border bg-background px-3 font-mono text-sm tabular-nums text-foreground placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/40"
+              className="h-10 w-full min-w-0 rounded-lg border border-border bg-background px-3 font-mono text-sm tabular-nums text-foreground placeholder:text-muted-foreground [appearance:textfield] focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/40 [&::-webkit-inner-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-outer-spin-button]:appearance-none"
             />
           </label>
         </div>
