@@ -49,7 +49,7 @@ function Stepper({ currentStep, text }) {
 
   return (
     <ol
-      className="mb-10 flex items-start gap-2 overflow-x-auto"
+      className="mb-8 grid grid-cols-4 gap-1.5 sm:mb-10 sm:flex sm:items-start sm:gap-2 sm:overflow-x-auto"
       aria-label={text.stepperAriaLabel}
     >
       {labels.map((stepInfo, index) => {
@@ -60,35 +60,35 @@ function Stepper({ currentStep, text }) {
           <li
             key={stepInfo.key}
             aria-current={isCurrent ? 'step' : undefined}
-            className="flex flex-1 min-w-[6rem] items-start gap-2"
+            className="flex min-w-0 flex-1 items-start justify-center gap-1 sm:min-w-[6rem] sm:gap-2"
           >
-            <div className="flex flex-1 flex-col items-center gap-2 text-center">
+            <div className="flex min-w-0 flex-1 flex-col items-center gap-1.5 text-center sm:gap-2">
               <span
                 aria-hidden="true"
                 className={cn(
-                  'inline-flex h-9 w-9 items-center justify-center rounded-full border text-sm font-semibold transition-colors',
+                  'inline-flex h-7 w-7 items-center justify-center rounded-full border text-xs font-semibold transition-colors sm:h-9 sm:w-9 sm:text-sm',
                   isDone && 'border-primary bg-primary text-primary-foreground',
                   isCurrent && 'border-primary bg-primary/10 text-primary',
                   !isDone && !isCurrent && 'border-border bg-card text-muted-foreground'
                 )}
               >
-                {isDone ? <Check className="h-4 w-4" /> : <Icon className="h-4 w-4" />}
+                {isDone ? <Check className="h-3.5 w-3.5 sm:h-4 sm:w-4" /> : <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />}
               </span>
               <span
                 className={cn(
-                  'text-xs font-medium',
+                  'min-w-0 text-[0.65rem] font-medium leading-tight sm:text-xs',
                   isCurrent ? 'text-foreground' : 'text-muted-foreground'
                 )}
               >
-                <span className="block font-mono uppercase tracking-wider">
+                <span className="block font-mono uppercase tracking-wider sm:tracking-wider">
                   {text.stepLabel} {index + 1}
                 </span>
-                {stepInfo.label}
+                <span className="block truncate sm:whitespace-normal">{stepInfo.label}</span>
               </span>
             </div>
             {index < labels.length - 1 ? (
               <ChevronRight
-                className="mt-2 h-4 w-4 flex-shrink-0 text-muted-foreground/40"
+                className="mt-1.5 hidden h-4 w-4 flex-shrink-0 text-muted-foreground/40 sm:block"
                 aria-hidden="true"
               />
             ) : null}
