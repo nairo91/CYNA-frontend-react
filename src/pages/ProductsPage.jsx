@@ -213,8 +213,10 @@ export function ProductsPage() {
         aria-label={t('filtersHeading')}
         className="mb-8 rounded-2xl border border-border bg-card p-4 lg:p-6"
       >
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_minmax(0,1.2fr)_minmax(0,1.2fr)_minmax(7rem,1fr)_minmax(7rem,1fr)]">
-          <label className="grid min-w-0 gap-1.5">
+        {/* Grille des filtres : 1 col → 2 col → 3 col → 5 col */}
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5">
+          {/* Recherche — prend 2 colonnes sur md (3-col layout) */}
+          <label className="grid min-w-0 gap-1.5 md:col-span-1 xl:col-span-2">
             <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               {t('searchLabel')}
             </span>
@@ -223,7 +225,7 @@ export function ProductsPage() {
               value={draft.q}
               onChange={(event) => setDraft((current) => ({ ...current, q: event.target.value }))}
               placeholder={t('searchPlaceholder')}
-              className="h-10 w-full min-w-0 rounded-lg border border-border bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/40"
+              className="h-10 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/40"
             />
           </label>
 
@@ -236,7 +238,7 @@ export function ProductsPage() {
               onChange={(event) =>
                 setDraft((current) => ({ ...current, category: event.target.value }))
               }
-              className="h-10 w-full min-w-0 rounded-lg border border-border bg-background px-3 text-sm text-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/40"
+              className="h-10 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/40"
             >
               <option value="">{t('categoryAll')}</option>
               {categories.map((cat) => (
@@ -256,7 +258,7 @@ export function ProductsPage() {
               onChange={(event) =>
                 setDraft((current) => ({ ...current, sortValue: event.target.value }))
               }
-              className="h-10 w-full min-w-0 rounded-lg border border-border bg-background px-3 text-sm text-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/40"
+              className="h-10 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/40"
             >
               {SORT_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -266,6 +268,7 @@ export function ProductsPage() {
             </select>
           </label>
 
+          {/* Prix Min & Max sur la même ligne en sm (2-col) */}
           <label className="grid min-w-0 gap-1.5">
             <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               {t('minPriceLabel')}
@@ -279,7 +282,7 @@ export function ProductsPage() {
                 setDraft((current) => ({ ...current, minPrice: event.target.value }))
               }
               placeholder={t('pricePlaceholderMin')}
-              className="h-10 w-full min-w-0 rounded-lg border border-border bg-background px-3 font-mono text-sm tabular-nums text-foreground placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/40"
+              className="h-10 w-full rounded-lg border border-border bg-background px-3 font-mono text-sm tabular-nums text-foreground placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/40"
             />
           </label>
 
@@ -296,11 +299,12 @@ export function ProductsPage() {
                 setDraft((current) => ({ ...current, maxPrice: event.target.value }))
               }
               placeholder={t('pricePlaceholderMax')}
-              className="h-10 w-full min-w-0 rounded-lg border border-border bg-background px-3 font-mono text-sm tabular-nums text-foreground placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/40"
+              className="h-10 w-full rounded-lg border border-border bg-background px-3 font-mono text-sm tabular-nums text-foreground placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/40"
             />
           </label>
         </div>
 
+        {/* Barre inférieure : checkbox + boutons */}
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
           <label className="inline-flex items-center gap-2 text-sm text-foreground">
             <input
@@ -317,7 +321,7 @@ export function ProductsPage() {
             {t('availableOnlyLabel')}
           </label>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={handleReset}

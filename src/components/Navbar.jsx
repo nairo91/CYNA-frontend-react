@@ -337,7 +337,7 @@ export function Navbar() {
             aria-label={t('nav.menuClose')}
             tabIndex={-1}
             onClick={() => setMobileOpen(false)}
-            className="animate-in fade-in-0 fixed inset-0 z-40 cursor-default bg-background/80 backdrop-blur-sm duration-200 ease-out lg:hidden"
+            className="fixed inset-0 z-40 cursor-default bg-background/72 backdrop-blur-sm animate-in fade-in-0 duration-150 ease-out lg:hidden"
           />
           <div
             ref={sheetRef}
@@ -346,8 +346,10 @@ export function Navbar() {
             aria-modal="true"
             aria-label={t('nav.menu')}
             className={cn(
-              'animate-in fixed inset-y-0 end-0 z-50 flex w-full max-w-sm flex-col gap-6 overflow-y-auto border-s border-border bg-card p-6 text-card-foreground shadow-xl duration-300 ease-out lg:hidden',
-              dir === 'rtl' ? 'slide-in-from-left' : 'slide-in-from-right'
+              'fixed inset-y-0 start-0 z-50 flex min-h-dvh w-[min(88vw,24rem)] flex-col gap-6 overflow-y-auto border-e border-border bg-card p-6 text-card-foreground shadow-2xl animate-in duration-200 ease-out lg:hidden',
+              dir === 'rtl'
+                ? 'start-auto end-0 border-e-0 border-s slide-in-from-right'
+                : 'slide-in-from-left'
             )}
           >
             <div className="flex items-center justify-between">

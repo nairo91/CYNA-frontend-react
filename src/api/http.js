@@ -75,6 +75,7 @@ export async function apiRequest(path, options = {}) {
     const error = new Error(extractErrorMessage(payload, response.status))
     error.status = response.status
     error.payload = payload
+    error.headers = response.headers
     if (import.meta.env?.DEV) {
       console.error(`[http] ${method} ${path} -> ${response.status}`, payload)
     }

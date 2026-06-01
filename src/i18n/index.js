@@ -10,6 +10,7 @@ import frAuth from './locales/fr/auth.json'
 import frAccount from './locales/fr/account.json'
 import frLegal from './locales/fr/legal.json'
 import frContact from './locales/fr/contact.json'
+import frChatbot from './locales/fr/chatbot.json'
 
 import enCommon from './locales/en/common.json'
 import enHome from './locales/en/home.json'
@@ -20,6 +21,7 @@ import enAuth from './locales/en/auth.json'
 import enAccount from './locales/en/account.json'
 import enLegal from './locales/en/legal.json'
 import enContact from './locales/en/contact.json'
+import enChatbot from './locales/en/chatbot.json'
 
 import arCommon from './locales/ar/common.json'
 import arHome from './locales/ar/home.json'
@@ -30,6 +32,7 @@ import arAuth from './locales/ar/auth.json'
 import arAccount from './locales/ar/account.json'
 import arLegal from './locales/ar/legal.json'
 import arContact from './locales/ar/contact.json'
+import arChatbot from './locales/ar/chatbot.json'
 
 import heCommon from './locales/he/common.json'
 import heHome from './locales/he/home.json'
@@ -40,6 +43,7 @@ import heAuth from './locales/he/auth.json'
 import heAccount from './locales/he/account.json'
 import heLegal from './locales/he/legal.json'
 import heContact from './locales/he/contact.json'
+import heChatbot from './locales/he/chatbot.json'
 
 export const SUPPORTED_LOCALES = ['fr', 'en', 'ar', 'he']
 export const DEFAULT_LOCALE = 'fr'
@@ -55,6 +59,7 @@ const NAMESPACES = [
   'account',
   'legal',
   'contact',
+  'chatbot',
 ]
 
 function detectInitialLocale() {
@@ -80,6 +85,7 @@ const resources = {
     account: frAccount,
     legal: frLegal,
     contact: frContact,
+    chatbot: frChatbot,
   },
   en: {
     common: enCommon,
@@ -91,6 +97,7 @@ const resources = {
     account: enAccount,
     legal: enLegal,
     contact: enContact,
+    chatbot: enChatbot,
   },
   ar: {
     common: arCommon,
@@ -102,6 +109,7 @@ const resources = {
     account: arAccount,
     legal: arLegal,
     contact: arContact,
+    chatbot: arChatbot,
   },
   he: {
     common: heCommon,
@@ -113,6 +121,7 @@ const resources = {
     account: heAccount,
     legal: heLegal,
     contact: heContact,
+    chatbot: heChatbot,
   },
 }
 
