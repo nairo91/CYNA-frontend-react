@@ -203,25 +203,27 @@ export function GoogleCallbackPage() {
             />
           </label>
 
-          <button className="google-auth-primary-action" type="submit" disabled={isSubmitting || code.length !== 6}>
-            {isSubmitting ? <Loader2 className="motion-safe:animate-spin" aria-hidden="true" /> : <KeyRound aria-hidden="true" />}
-            {isSubmitting ? 'Verification...' : 'Valider et acceder au compte'}
-          </button>
-
-          {isEmailChallenge ? (
-            <button
-              className="google-auth-secondary-action"
-              type="button"
-              onClick={handleResendCode}
-              disabled={isResending || resendDelay > 0}
-            >
-              {isResending
-                ? 'Renvoi en cours...'
-                : resendDelay > 0
-                  ? `Renvoyer le mail dans ${resendDelay}s`
-                  : 'Renvoyer le mail'}
+          <div className="google-auth-actions">
+            <button className="google-auth-primary-action" type="submit" disabled={isSubmitting || code.length !== 6}>
+              {isSubmitting ? <Loader2 className="motion-safe:animate-spin" aria-hidden="true" /> : <KeyRound aria-hidden="true" />}
+              {isSubmitting ? 'Verification...' : 'Valider et acceder au compte'}
             </button>
-          ) : null}
+
+            {isEmailChallenge ? (
+              <button
+                className="google-auth-secondary-action"
+                type="button"
+                onClick={handleResendCode}
+                disabled={isResending || resendDelay > 0}
+              >
+                {isResending
+                  ? 'Renvoi en cours...'
+                  : resendDelay > 0
+                    ? `Renvoyer dans ${resendDelay}s`
+                    : 'Renvoyer le mail'}
+              </button>
+            ) : null}
+          </div>
         </form>
       </main>
     )

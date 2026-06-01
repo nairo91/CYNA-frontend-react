@@ -354,29 +354,31 @@ export function LoginPage() {
                 </div>
               ) : null}
 
-              <button
-                type="submit"
-                disabled={isSubmitting || twoFactorCode.length !== 6}
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground shadow-sm transition-all duration-150 hover:bg-primary/90 active:scale-[0.96] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
-              >
-                <KeyRound className="h-4 w-4" aria-hidden="true" />
-                {isSubmitting ? page.submitting : page.twoFactorSubmit}
-              </button>
-
-              {twoFactorChallenge.method === 'email' ? (
+              <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
                 <button
-                  type="button"
-                  onClick={handleResendTwoFactorCode}
-                  disabled={isResending || resendDelay > 0}
-                  className="inline-flex h-10 items-center justify-center rounded-lg border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+                  type="submit"
+                  disabled={isSubmitting || twoFactorCode.length !== 6}
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground shadow-sm transition-all duration-150 hover:bg-primary/90 active:scale-[0.96] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
                 >
-                  {isResending
-                    ? 'Renvoi en cours...'
-                    : resendDelay > 0
-                      ? `Renvoyer le mail dans ${resendDelay}s`
-                      : 'Renvoyer le mail'}
+                  <KeyRound className="h-4 w-4" aria-hidden="true" />
+                  {isSubmitting ? page.submitting : page.twoFactorSubmit}
                 </button>
-              ) : null}
+
+                {twoFactorChallenge.method === 'email' ? (
+                  <button
+                    type="button"
+                    onClick={handleResendTwoFactorCode}
+                    disabled={isResending || resendDelay > 0}
+                    className="inline-flex h-11 items-center justify-center rounded-lg border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card sm:min-w-40"
+                  >
+                    {isResending
+                      ? 'Renvoi...'
+                      : resendDelay > 0
+                        ? `Renvoyer ${resendDelay}s`
+                        : 'Renvoyer le mail'}
+                  </button>
+                ) : null}
+              </div>
             </form>
           </div>
         </div>

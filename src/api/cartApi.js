@@ -15,7 +15,7 @@ export function storeCartId(id) {
 }
 
 export function createCart() {
-  return apiPost('/api/carts', {}, { authenticated: true })
+  return apiPost('/api/carts', {}, { authenticated: true, contentType: 'application/ld+json' })
 }
 
 export function getCart(id) {
@@ -28,7 +28,7 @@ export function addItemToCart({ cartId, productId, quantity = 1, durationMonths 
     saasService: `/api/saas_services/${productId}`,
     quantity,
     durationMonths,
-  })
+  }, { contentType: 'application/ld+json' })
 }
 
 export function updateCartItem(itemId, payload) {
