@@ -1,6 +1,7 @@
 /* eslint-disable react/prop-types */
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { sendChatbotMessage } from '../api/chatbotApi'
+import { useCart } from '../context/CartContext'
 import { chatbotCopy, resolveChatbotLocale } from '../i18n/chatbot'
 import { isValidEmail } from '../utils/authValidation'
 
@@ -36,6 +37,7 @@ function RobotIcon() {
 }
 
 export function Chatbot({ currentUser }) {
+  const { items: cartItems } = useCart()
   const locale = useMemo(() => resolveChatbotLocale(), [])
   const copy = chatbotCopy[locale] ?? chatbotCopy.fr
   const messagesRef = useRef(null)
@@ -87,6 +89,13 @@ export function Chatbot({ currentUser }) {
         message: content,
         history: toHistory(messages),
         locale,
+        currentUser: currentUser ?? null,
+        cartItems: cartItems.map((it) => ({
+          name: it.name,
+          quantity: it.quantity,
+          durationMonths: it.durationMonths ?? 1,
+          price: it.price,
+        })),
       })
 
       setMessages([
