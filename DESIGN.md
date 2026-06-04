@@ -1,6 +1,6 @@
 # Cyna Design System — Rulebook
 
-> **Companion to `CLAUDE.md`.** This file is the single source of truth for the design system of the Cyna front-office SPA. Every system-level decision (token, variant, pattern) is written here **before or as part of** its implementation — never after. If code and this file disagree, the code is wrong.
+> This file is the single source of truth for the design system of the Cyna front-office SPA. Every system-level decision (token, variant, pattern) is written here **before or as part of** its implementation — never after. If code and this file disagree, the code is wrong.
 >
 > **Status:** `v0.1 — scaffold`. Tokens and patterns flagged `[TBD]` are starter values to validate during Sprint 1. Do not freeze the system until the audit pass and the Header / Footer redesign are merged.
 
@@ -440,7 +440,7 @@ Mandatory minimums on every screen we ship:
 
 | Date | Section | Change | Why |
 |---|---|---|---|
-| 2026-05-19 | All | Initial scaffold | First-run setup per `CLAUDE.md` § 9 |
+| 2026-05-19 | All | Initial scaffold | First-run setup |
 | 2026-05-19 | § A | **shadcn/ui locked as target system**, DaisyUI deprecated in-place (transition mode, removed page-by-page through Sprint 4) | User validation |
 | 2026-05-19 | § 1 | **"Confident technical" aesthetic locked** (navy `#1E1B4B` + cyan `#22D3EE`, Geist Sans/Mono, sober) | User validation |
 | 2026-05-19 | § 0 | i18n + RTL scheduled for **Sprint 2.5** (between Catalogue and Auth/Checkout) to avoid re-touching new pages | User validation |
